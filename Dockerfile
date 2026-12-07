@@ -1,7 +1,9 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY pom.xml .
-COPY src ./src
+COPY java ./src/main/java
+COPY resources ./src/main/resources
+COPY webapp ./src/main/webapp
 RUN mvn clean package -DskipTests
 
 FROM tomcat:10.1-jdk17
