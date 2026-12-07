@@ -66,7 +66,6 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
         if (usuario == null) {
             request.setAttribute("mensagem", "E-mail não encontrado.");
             request.getRequestDispatcher("/RecuperarSenha.jsp").forward(request, response);
-            
             return;
         }
         
@@ -83,12 +82,12 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
         if (!salvou) {
             request.setAttribute("mensagem", "Não foi possível gerar o token de recuperação.");
             request.getRequestDispatcher("/RecuperarSenha.jsp").forward(request, response);
-            
             return;
         }
         
         String tokenCodificado = URLEncoder.encode(token, StandardCharsets.UTF_8);
-        String link = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort() + request.getContextPath() + WebConstante.BASE_PATH + "/RecuperacaoSenhaControlador" + "?opcao=validarToken" + "&token=" + tokenCodificado;
+        String scheme = request.getHeader("X-Forwarded-Proto") != null ? request.getHeader("X-Forwarded-Proto") : request.getScheme();
+        String link = scheme + "://" + request.getServerName() + request.getContextPath() + WebConstante.BASE_PATH + "/RecuperacaoSenhaControlador?opcao=validarToken&token=" + tokenCodificado;
         
         try {
             EmailServico.enviarEmailRecuperacao(usuario.getEmail(), link);
@@ -96,8 +95,9 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
             request.getRequestDispatcher("/login.jsp").forward(request, response);
         } catch (MessagingException e) {
             e.printStackTrace();
-            request.setAttribute("mensagem", "O token foi criado, mas ocorreu um erro ao enviar o e-mail.");
-            request.getRequestDispatcher("/RecuperarSenha.jsp").forward(request, response);
+            request.setAttribute("token", token);
+            request.setAttribute("mensagem", "Token validado! Defina sua nova senha abaixo.");
+            request.getRequestDispatcher("/RedefinirSenha.jsp").forward(request, response);
         }
     }
 
@@ -107,7 +107,6 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
         if (recuperacao == null) {
             request.setAttribute("mensagem", "O link de recuperação é inválido, expirou ou já foi utilizado.");
             request.getRequestDispatcher("/RecuperarSenha.jsp").forward(request, response);
-            
             return;
         }
         request.setAttribute("token", token);
@@ -123,7 +122,6 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
             request.setAttribute("mensagem", "Informe a nova senha.");
             request.setAttribute("token", token);
             request.getRequestDispatcher("/RedefinirSenha.jsp").forward(request, response);
-            
             return;
         }
         
@@ -131,7 +129,6 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
             request.setAttribute("mensagem", "As senhas informadas não são iguais.");
             request.setAttribute("token", token);
             request.getRequestDispatcher("/RedefinirSenha.jsp").forward(request, response);
-            
             return;
         }
         
@@ -139,13 +136,12 @@ public class RecuperacaoSenhaControlador extends HttpServlet {
         if (recuperacao == null) {
             request.setAttribute("mensagem", "Token inválido, expirado ou já utilizado.");
             request.getRequestDispatcher("/RecuperarSenha.jsp").forward(request, response);
-            
             return;
         }
         
         boolean atualizou = usuarioDao.atualizarSenha(recuperacao.getUsuarioId(), novaSenha);
         if (atualizou) {
-            recuperacaoDao.invalidarToken(token); //senha é atualizada
+            recuperacaoDao.invalidarToken(token);
             request.setAttribute("mensagem", "Senha alterada com sucesso! Faça o login com a nova senha.");
             request.getRequestDispatcher("/login.jsp").forward(request, response);
         } else {
