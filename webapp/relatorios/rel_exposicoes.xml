@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_exposicoes" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <queryString>
+        <![CDATA[SELECT e.CodExposicao, e.nomeExposicao, e.status, e.local, DATE_FORMAT(e.dataInicio, '%d/%m/%Y') AS inicio, COALESCE(DATE_FORMAT(e.dataFim, '%d/%m/%Y'), '-') AS fim, c.nomeCurador FROM exposicao e INNER JOIN curador c ON e.curador_codCurador = c.codCurador ORDER BY e.dataInicio DESC]]>
+    </queryString>
+    <field name="CodExposicao" class="java.lang.Integer"/>
+    <field name="nomeExposicao" class="java.lang.String"/>
+    <field name="status" class="java.lang.String"/>
+    <field name="local" class="java.lang.String"/>
+    <field name="inicio" class="java.lang.String"/>
+    <field name="fim" class="java.lang.String"/>
+    <field name="nomeCurador" class="java.lang.String"/>
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="25"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[MUSEU CULTURAL - AGENDA DE EXPOSIÇÕES E CURADORIA]]></text>
+            </staticText>
+            <line><reportElement x="0" y="40" width="555" height="1"/></line>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="160" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Exposição]]></text></staticText>
+            <staticText><reportElement x="160" y="0" width="65" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Status]]></text></staticText>
+            <staticText><reportElement x="225" y="0" width="90" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Galeria]]></text></staticText>
+            <staticText><reportElement x="315" y="0" width="65" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Início]]></text></staticText>
+            <staticText><reportElement x="380" y="0" width="65" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Término]]></text></staticText>
+            <staticText><reportElement x="445" y="0" width="110" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Curador]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <textField><reportElement x="0" y="0" width="160" height="18"/><textFieldExpression><![CDATA[$F{nomeExposicao}]]></textFieldExpression></textField>
+            <textField><reportElement x="160" y="0" width="65" height="18"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
+            <textField><reportElement x="225" y="0" width="90" height="18"/><textFieldExpression><![CDATA[$F{local}]]></textFieldExpression></textField>
+            <textField><reportElement x="315" y="0" width="65" height="18"/><textFieldExpression><![CDATA[$F{inicio}]]></textFieldExpression></textField>
+            <textField><reportElement x="380" y="0" width="65" height="18"/><textFieldExpression><![CDATA[$F{fim}]]></textFieldExpression></textField>
+            <textField><reportElement x="445" y="0" width="110" height="18"/><textFieldExpression><![CDATA[$F{nomeCurador}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+</jasperReport>

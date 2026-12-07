@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_funcionarios" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <queryString>
+        <![CDATA[SELECT f.codFuncionario, f.nomeFuncionario, f.cpf, c.nomeCargo, c.cargaHoraria, c.salarioInicial, f.cidade, f.UF FROM funcionario f INNER JOIN cargo c ON f.cargo_codCargo = c.codCargo WHERE f.dataDemissao IS NULL ORDER BY f.nomeFuncionario]]>
+    </queryString>
+    <field name="codFuncionario" class="java.lang.Integer"/>
+    <field name="nomeFuncionario" class="java.lang.String"/>
+    <field name="cpf" class="java.lang.String"/>
+    <field name="nomeCargo" class="java.lang.String"/>
+    <field name="cargaHoraria" class="java.lang.String"/>
+    <field name="salarioInicial" class="java.math.BigDecimal"/>
+    <field name="cidade" class="java.lang.String"/>
+    <field name="UF" class="java.lang.String"/>
+    <variable name="folhaBase" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{salarioInicial}]]></variableExpression>
+    </variable>
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="25"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[MUSEU CULTURAL - QUADRO DE FUNCIONÁRIOS E CARGOS]]></text>
+            </staticText>
+            <line><reportElement x="0" y="40" width="555" height="1"/></line>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="145" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Funcionário]]></text></staticText>
+            <staticText><reportElement x="145" y="0" width="95" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[CPF]]></text></staticText>
+            <staticText><reportElement x="240" y="0" width="115" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Cargo]]></text></staticText>
+            <staticText><reportElement x="355" y="0" width="75" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Carga Hor.]]></text></staticText>
+            <staticText><reportElement x="430" y="0" width="50" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[UF]]></text></staticText>
+            <staticText><reportElement x="480" y="0" width="75" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Salário]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <textField><reportElement x="0" y="0" width="145" height="18"/><textFieldExpression><![CDATA[$F{nomeFuncionario}]]></textFieldExpression></textField>
+            <textField><reportElement x="145" y="0" width="95" height="18"/><textFieldExpression><![CDATA[$F{cpf}]]></textFieldExpression></textField>
+            <textField><reportElement x="240" y="0" width="115" height="18"/><textFieldExpression><![CDATA[$F{nomeCargo}]]></textFieldExpression></textField>
+            <textField><reportElement x="355" y="0" width="75" height="18"/><textFieldExpression><![CDATA[$F{cargaHoraria}]]></textFieldExpression></textField>
+            <textField><reportElement x="430" y="0" width="50" height="18"/><textFieldExpression><![CDATA[$F{UF}]]></textFieldExpression></textField>
+            <textField pattern="R$ #,##0.00"><reportElement x="480" y="0" width="75" height="18"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{salarioInicial}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="35">
+            <line><reportElement x="0" y="5" width="555" height="1"/></line>
+            <staticText><reportElement x="340" y="10" width="130" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Folha Base Mensal:]]></text></staticText>
+            <textField pattern="R$ #,##0.00"><reportElement x="470" y="10" width="85" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><textFieldExpression><![CDATA[$V{folhaBase}]]></textFieldExpression></textField>
+        </band>
+    </summary>
+</jasperReport>

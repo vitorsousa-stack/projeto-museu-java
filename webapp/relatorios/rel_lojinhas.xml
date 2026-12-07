@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_lojinhas" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <queryString>
+        <![CDATA[SELECT l.codLojinha, l.nomeLojinha, l.localizacao, COUNT(DISTINCT v.codVenda) AS totalVendas, COALESCE(SUM(iv.valor), 0) AS faturamento FROM lojinha l LEFT JOIN venda v ON l.codLojinha = v.lojinha_codLojinha LEFT JOIN itensvenda iv ON v.codVenda = iv.venda_codVenda GROUP BY l.codLojinha, l.nomeLojinha, l.localizacao ORDER BY faturamento DESC]]>
+    </queryString>
+    <field name="codLojinha" class="java.lang.Integer"/>
+    <field name="nomeLojinha" class="java.lang.String"/>
+    <field name="localizacao" class="java.lang.String"/>
+    <field name="totalVendas" class="java.lang.Long"/>
+    <field name="faturamento" class="java.math.BigDecimal"/>
+    <variable name="somaFaturamento" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{faturamento}]]></variableExpression>
+    </variable>
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="25"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[MUSEU CULTURAL - FATURAMENTO DAS LOJINHAS]]></text>
+            </staticText>
+            <line><reportElement x="0" y="40" width="555" height="1"/></line>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="45" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Cód.]]></text></staticText>
+            <staticText><reportElement x="45" y="0" width="170" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Unidade / Lojinha]]></text></staticText>
+            <staticText><reportElement x="215" y="0" width="175" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Localização]]></text></staticText>
+            <staticText><reportElement x="390" y="0" width="75" height="20"/><textElement textAlignment="Center"><font isBold="true"/></textElement><text><![CDATA[Qtd. Vendas]]></text></staticText>
+            <staticText><reportElement x="465" y="0" width="90" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Faturamento]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <textField><reportElement x="0" y="0" width="45" height="18"/><textFieldExpression><![CDATA[$F{codLojinha}]]></textFieldExpression></textField>
+            <textField><reportElement x="45" y="0" width="170" height="18"/><textFieldExpression><![CDATA[$F{nomeLojinha}]]></textFieldExpression></textField>
+            <textField><reportElement x="215" y="0" width="175" height="18"/><textFieldExpression><![CDATA[$F{localizacao}]]></textFieldExpression></textField>
+            <textField><reportElement x="390" y="0" width="75" height="18"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{totalVendas}]]></textFieldExpression></textField>
+            <textField pattern="R$ #,##0.00"><reportElement x="465" y="0" width="90" height="18"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{faturamento}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="35">
+            <line><reportElement x="0" y="5" width="555" height="1"/></line>
+            <staticText><reportElement x="330" y="10" width="130" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Faturamento Total:]]></text></staticText>
+            <textField pattern="R$ #,##0.00"><reportElement x="465" y="10" width="90" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><textFieldExpression><![CDATA[$V{somaFaturamento}]]></textFieldExpression></textField>
+        </band>
+    </summary>
+</jasperReport>

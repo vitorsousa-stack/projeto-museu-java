@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_ingressos" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <queryString>
+        <![CDATA[SELECT i.codIngresso, i.tipo, i.classe, DATE_FORMAT(i.dataHora, '%d/%m/%Y %H:%i') AS dataHora, i.valor, i.formaPagamento, v.nomeVisitante FROM ingresso i INNER JOIN visitante v ON i.visitante_codVisitante = v.codVisitante ORDER BY i.dataHora DESC]]>
+    </queryString>
+    <field name="codIngresso" class="java.lang.Integer"/>
+    <field name="tipo" class="java.lang.String"/>
+    <field name="classe" class="java.lang.String"/>
+    <field name="dataHora" class="java.lang.String"/>
+    <field name="valor" class="java.math.BigDecimal"/>
+    <field name="formaPagamento" class="java.lang.String"/>
+    <field name="nomeVisitante" class="java.lang.String"/>
+    <variable name="totalArrecadado" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{valor}]]></variableExpression>
+    </variable>
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="25"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[MUSEU CULTURAL - RELATÓRIO DE FATURAMENTO DE INGRESSOS]]></text>
+            </staticText>
+            <line><reportElement x="0" y="40" width="555" height="1"/></line>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="35" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Cód.]]></text></staticText>
+            <staticText><reportElement x="35" y="0" width="145" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Visitante]]></text></staticText>
+            <staticText><reportElement x="180" y="0" width="60" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Tipo]]></text></staticText>
+            <staticText><reportElement x="240" y="0" width="65" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Classe]]></text></staticText>
+            <staticText><reportElement x="305" y="0" width="90" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Data/Hora]]></text></staticText>
+            <staticText><reportElement x="395" y="0" width="95" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Pagamento]]></text></staticText>
+            <staticText><reportElement x="490" y="0" width="65" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Valor]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <textField><reportElement x="0" y="0" width="35" height="18"/><textFieldExpression><![CDATA[$F{codIngresso}]]></textFieldExpression></textField>
+            <textField><reportElement x="35" y="0" width="145" height="18"/><textFieldExpression><![CDATA[$F{nomeVisitante}]]></textFieldExpression></textField>
+            <textField><reportElement x="180" y="0" width="60" height="18"/><textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression></textField>
+            <textField><reportElement x="240" y="0" width="65" height="18"/><textFieldExpression><![CDATA[$F{classe}]]></textFieldExpression></textField>
+            <textField><reportElement x="305" y="0" width="90" height="18"/><textFieldExpression><![CDATA[$F{dataHora}]]></textFieldExpression></textField>
+            <textField><reportElement x="395" y="0" width="95" height="18"/><textFieldExpression><![CDATA[$F{formaPagamento}]]></textFieldExpression></textField>
+            <textField pattern="R$ #,##0.00"><reportElement x="490" y="0" width="65" height="18"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="35">
+            <line><reportElement x="0" y="5" width="555" height="1"/></line>
+            <staticText><reportElement x="350" y="10" width="130" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Total Arrecadado:]]></text></staticText>
+            <textField pattern="R$ #,##0.00"><reportElement x="480" y="10" width="75" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><textFieldExpression><![CDATA[$V{totalArrecadado}]]></textFieldExpression></textField>
+        </band>
+    </summary>
+</jasperReport>

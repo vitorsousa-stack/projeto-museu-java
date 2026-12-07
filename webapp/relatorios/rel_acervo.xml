@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_acervo" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <queryString>
+        <![CDATA[SELECT o.codObra, o.nomeObra, o.periodoArtistico, c.nomeCategoria, a.nomeArtista, COALESCE(o.valor, 0) AS valor FROM obra o INNER JOIN categoria c ON o.categoria_codCategoria = c.codCategoria INNER JOIN artista a ON o.artista_codArtista = a.codArtista ORDER BY o.valor DESC]]>
+    </queryString>
+    <field name="codObra" class="java.lang.Integer"/>
+    <field name="nomeObra" class="java.lang.String"/>
+    <field name="periodoArtistico" class="java.lang.String"/>
+    <field name="nomeCategoria" class="java.lang.String"/>
+    <field name="nomeArtista" class="java.lang.String"/>
+    <field name="valor" class="java.math.BigDecimal"/>
+    <variable name="valorTotalAcervo" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{valor}]]></variableExpression>
+    </variable>
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="25"/>
+                <textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[MUSEU CULTURAL - CATÁLOGO E AVALIAÇÃO DO ACERVO]]></text>
+            </staticText>
+            <line><reportElement x="0" y="40" width="555" height="1"/></line>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="35" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Cód.]]></text></staticText>
+            <staticText><reportElement x="35" y="0" width="145" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Obra]]></text></staticText>
+            <staticText><reportElement x="180" y="0" width="110" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Artista]]></text></staticText>
+            <staticText><reportElement x="290" y="0" width="95" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Período]]></text></staticText>
+            <staticText><reportElement x="385" y="0" width="65" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Categoria]]></text></staticText>
+            <staticText><reportElement x="450" y="0" width="105" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Valor Estimado]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <textField><reportElement x="0" y="0" width="35" height="18"/><textFieldExpression><![CDATA[$F{codObra}]]></textFieldExpression></textField>
+            <textField><reportElement x="35" y="0" width="145" height="18"/><textFieldExpression><![CDATA[$F{nomeObra}]]></textFieldExpression></textField>
+            <textField><reportElement x="180" y="0" width="110" height="18"/><textFieldExpression><![CDATA[$F{nomeArtista}]]></textFieldExpression></textField>
+            <textField><reportElement x="290" y="0" width="95" height="18"/><textFieldExpression><![CDATA[$F{periodoArtistico}]]></textFieldExpression></textField>
+            <textField><reportElement x="385" y="0" width="65" height="18"/><textFieldExpression><![CDATA[$F{nomeCategoria}]]></textFieldExpression></textField>
+            <textField pattern="R$ #,##0.00"><reportElement x="450" y="0" width="105" height="18"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="35">
+            <line><reportElement x="0" y="5" width="555" height="1"/></line>
+            <staticText><reportElement x="310" y="10" width="130" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[Patrimônio Total:]]></text></staticText>
+            <textField pattern="R$ #,##0.00"><reportElement x="440" y="10" width="115" height="20"/><textElement textAlignment="Right"><font isBold="true"/></textElement><textFieldExpression><![CDATA[$V{valorTotalAcervo}]]></textFieldExpression></textField>
+        </band>
+    </summary>
+</jasperReport>
