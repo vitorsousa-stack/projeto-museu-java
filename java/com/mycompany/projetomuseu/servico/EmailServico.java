@@ -21,12 +21,16 @@ public class EmailServico {
     public static void enviarEmailRecuperacao(String destinatario, String linkRecuperacao) throws MessagingException {
         Properties propriedades = new Properties();
         propriedades.put("mail.smtp.auth", "true");
-        propriedades.put("mail.smtp.starttls.enable", "true");
-        propriedades.put("mail.smtp.starttls.required", "true");
         propriedades.put("mail.smtp.host", "smtp.gmail.com");
-        propriedades.put("mail.smtp.port", "587");
+        propriedades.put("mail.smtp.port", "465");
+        propriedades.put("mail.smtp.ssl.enable", "true");
+        propriedades.put("mail.smtp.socketFactory.port", "465");
+        propriedades.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
         propriedades.put("mail.smtp.ssl.trust", "smtp.gmail.com");
         propriedades.put("mail.smtp.ssl.protocols", "TLSv1.2");
+        propriedades.put("mail.smtp.connectiontimeout", "5000");
+        propriedades.put("mail.smtp.timeout", "5000");
+        propriedades.put("mail.smtp.writetimeout", "5000");
 
         Session session = Session.getInstance(propriedades, new Authenticator() {
             @Override
